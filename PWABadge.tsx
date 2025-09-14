@@ -1,6 +1,8 @@
 import './PWABadge.css'
 
 import { useRegisterSW } from 'virtual:pwa-register/react'
+import { IonToast } from '@ionic/react'
+import { useEffect, useState } from 'react'
 
 function PWABadge() {
   // check for updates every hour
@@ -26,28 +28,80 @@ function PWABadge() {
     },
   })
 
+  // Track network offline/online toasts
+  const [isOffline, setIsOffline] = useState(
+    typeof navigator !== 'undefined' && 'onLine' in navigator ? !navigator.onLine : false,
+  )
+
+  useEffect(() => {
+    function handleOnline() {
+      setIsOffline(false)
+    }
+    function handleOffline() {
+      setIsOffline(true)
+    }
+    window.addEventListener('online', handleOnline)
+    window.addEventListener('offline', handleOffline)
+    return () => {
+      window.removeEventListener('online', handleOnline)
+      window.removeEventListener('offline', handleOffline)
+    }
+  }, [])
+
   function close() {
     setOfflineReady(false)
     setNeedRefresh(false)
   }
 
+  const isOpen = offlineReady || needRefresh
+  const message = offlineReady
+    ? 'App ready to work offline'
+    : 'New content available, click on reload button to update.'
+
+  const buttons = [
+    ...(needRefresh
+      ? [{
+          text: 'Reload',
+          role: 'reload',
+          handler: () => updateServiceWorker(true),
+        } as const]
+      : []),
+    {
+      text: 'Close',
+      role: 'cancel',
+      handler: () => close(),
+    } as const,
+  ]
+
   return (
-    <div className="PWABadge-container" role="alert" aria-labelledby="toast-message">
-      { (offlineReady || needRefresh)
-      && (
-        <div className="PWABadge-toast">
-          <div className="PWABadge-toast-message">
-            { offlineReady
-              ? <span id="toast-message">App ready to work offline</span>
-              : <span id="toast-message">New content available, click on reload button to update.</span>}
-          </div>
-          <div className="PWABadge-buttons">
-            { needRefresh && <button className="PWABadge-toast-button" onClick={() => updateServiceWorker(true)}>Reload</button> }
-            <button className="PWABadge-toast-button" onClick={() => close()}>Close</button>
-          </div>
-        </div>
-      )}
-    </div>
+    <>
+      <IonToast
+        isOpen={isOpen}
+        message={message}
+        buttons={buttons as any}
+        duration={offlineReady && !needRefresh ? 4500 : undefined}
+        onDidDismiss={close}
+        position="bottom"
+        translucent
+        color={needRefresh ? 'primary' : 'success'}
+        aria-live="polite"
+      />
+      <IonToast
+        isOpen={isOffline && !isOpen}
+        message={"You're offline. Some features may be unavailable."}
+        buttons={[
+          {
+            text: 'Close',
+            role: 'cancel',
+            handler: () => setIsOffline(false),
+          },
+        ] as any}
+        position="bottom"
+        translucent
+        color="warning"
+        aria-live="polite"
+      />
+    </>
   )
 }
 
