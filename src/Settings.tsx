@@ -22,11 +22,16 @@ import { personCircle, personCircleOutline, sunny, sunnyOutline } from 'ionicons
 import './Settings.css';
 
 function Example() {
-  const [paletteToggle, setPaletteToggle] = useState(false);
+  const [darkPaletteToggle, setDarkPaletteToggle] = useState(false);
+  const [highContrastPaletteToggle, setHighContrastPaletteToggle] = useState(false);
 
-  // Listen for the toggle check/uncheck to toggle the dark palette
-  const toggleChange = (event: ToggleCustomEvent) => {
+  // Listen for the toggle check/uncheck to toggle the palettes
+  const darkPaletteToggleChange = (event: ToggleCustomEvent) => {
     toggleDarkPalette(event.detail.checked);
+  };
+
+  const highContrastPaletteToggleChange = (event: ToggleCustomEvent) => {
+    toggleHighContrastPalette(event.detail.checked);
   };
 
   // Add or remove the "ion-palette-dark" class on the html element
@@ -34,35 +39,53 @@ function Example() {
     document.documentElement.classList.toggle('ion-palette-dark', shouldAdd);
   };
 
-  // Check/uncheck the toggle and update the palette based on isDark
+  // Add or remove the "ion-palette-high-contrast" class on the html element
+  const toggleHighContrastPalette = (shouldAdd: boolean) => {
+    document.documentElement.classList.toggle('ion-palette-high-contrast', shouldAdd);
+  };
+
+  // Check/uncheck the toggle and update the palette
   const initializeDarkPalette = (isDark: boolean) => {
-    setPaletteToggle(isDark);
+    setDarkPaletteToggle(isDark);
     toggleDarkPalette(isDark);
+  };
+
+  const initializeHighContrastPalette = (isHighContrast: boolean) => {
+    setHighContrastPaletteToggle(isHighContrast);
+    toggleHighContrastPalette(isHighContrast);
   };
 
   useEffect(() => {
     // Use matchMedia to check the user preference
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const prefersHighContrast = window.matchMedia('(prefers-contrast: more)');
 
     // Initialize the dark palette based on the initial
-    // value of the prefers-color-scheme media query
+    // value of the media queries
     initializeDarkPalette(prefersDark.matches);
+    initializeHighContrastPalette(prefersHighContrast.matches);
 
     const setDarkPaletteFromMediaQuery = (mediaQuery: MediaQueryListEvent) => {
       initializeDarkPalette(mediaQuery.matches);
     };
 
-    // Listen for changes to the prefers-color-scheme media query
+    const setHighContrastPaletteFromMediaQuery = (mediaQuery: MediaQueryListEvent) => {
+      initializeHighContrastPalette(mediaQuery.matches);
+    };
+
+    // Listen for changes to the media queries
     prefersDark.addEventListener('change', setDarkPaletteFromMediaQuery);
+    prefersHighContrast.addEventListener('change', setHighContrastPaletteFromMediaQuery);
 
     return () => {
       prefersDark.removeEventListener('change', setDarkPaletteFromMediaQuery);
+      prefersHighContrast.removeEventListener('change', setHighContrastPaletteFromMediaQuery);
     };
   }, []);
 
   return (
     <>
-      <IonHeader class="ion-no-border">
+      <IonHeader>
         <IonToolbar>
           <IonButtons slot="start">
             <IonBackButton default-href="#"></IonBackButton>
@@ -76,12 +99,21 @@ function Example() {
         </IonToolbar>
       </IonHeader>
 
-      <IonContent>
+      <IonContent color="light">
         <IonListHeader>Appearance</IonListHeader>
         <IonList inset={true}>
           <IonItem>
-            <IonToggle checked={paletteToggle} onIonChange={toggleChange} justify="space-between">
+            <IonToggle checked={darkPaletteToggle} onIonChange={darkPaletteToggleChange} justify="space-between">
               Dark Mode
+            </IonToggle>
+          </IonItem>
+          <IonItem>
+            <IonToggle
+              checked={highContrastPaletteToggle}
+              onIonChange={highContrastPaletteToggleChange}
+              justify="space-between"
+            >
+              High Contrast Mode
             </IonToggle>
           </IonItem>
         </IonList>
