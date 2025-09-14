@@ -20,11 +20,12 @@ import type { ToggleCustomEvent } from '@ionic/react';
 import { settings, settingsOutline, sunny, sunnyOutline } from 'ionicons/icons';
 
 import './Settings.css';
-import { getPreference, setPreference } from './storage';
+import { getPreference, setPreference, removePreference } from './storage';
 
 function Example() {
   const [darkPaletteToggle, setDarkPaletteToggle] = useState(false);
   const [highContrastPaletteToggle, setHighContrastPaletteToggle] = useState(false);
+  const [useSystemPrefs, setUseSystemPrefs] = useState(true);
 
   const DARK_KEY = 'pref:dark';
   const HIGH_CONTRAST_KEY = 'pref:highContrast';
@@ -46,6 +47,42 @@ function Example() {
     try {
       localStorage.setItem(HIGH_CONTRAST_KEY, String(checked));
     } catch {}
+  };
+
+  const systemPrefsToggleChange = async (event: ToggleCustomEvent) => {
+    const useSystem = event.detail.checked;
+    setUseSystemPrefs(useSystem);
+
+    if (useSystem) {
+      // Clear saved preferences and apply system values
+      await Promise.all([
+        removePreference(DARK_KEY),
+        removePreference(HIGH_CONTRAST_KEY),
+      ]);
+      try {
+        localStorage.removeItem(DARK_KEY);
+      } catch {}
+      try {
+        localStorage.removeItem(HIGH_CONTRAST_KEY);
+      } catch {}
+
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+      const prefersHighContrast = window.matchMedia('(prefers-contrast: more)');
+      initializeDarkPalette(prefersDark.matches);
+      initializeHighContrastPalette(prefersHighContrast.matches);
+    } else {
+      // Switching to custom preferences: keep current UI state and persist
+      const isDark = document.documentElement.classList.contains('ion-palette-dark');
+      const isHc = document.documentElement.classList.contains('ion-palette-high-contrast');
+      initializeDarkPalette(isDark);
+      initializeHighContrastPalette(isHc);
+      await Promise.all([
+        setPreference<boolean>(DARK_KEY, isDark),
+        setPreference<boolean>(HIGH_CONTRAST_KEY, isHc),
+      ]);
+      try { localStorage.setItem(DARK_KEY, String(isDark)); } catch {}
+      try { localStorage.setItem(HIGH_CONTRAST_KEY, String(isHc)); } catch {}
+    }
   };
 
   // Add or remove the "ion-palette-dark" class on the html element
@@ -74,6 +111,11 @@ function Example() {
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
     const prefersHighContrast = window.matchMedia('(prefers-contrast: more)');
 
+    const applySystemDefaults = () => {
+      initializeDarkPalette(prefersDark.matches);
+      initializeHighContrastPalette(prefersHighContrast.matches);
+    };
+
     // Initialize from localStorage if available (preloaded), otherwise fall back to system defaults
     let initDark: boolean | null = null;
     let initHc: boolean | null = null;
@@ -90,11 +132,21 @@ function Example() {
     // Then override with any saved preferences from persistent storage
     (async () => {
       const savedDark = await getPreference<boolean>(DARK_KEY);
+      const savedHighContrast = await getPreference<boolean>(HIGH_CONTRAST_KEY);
+
+      // If any saved preference exists, we are NOT using system prefs
+      if (savedDark !== null || savedHighContrast !== null) {
+        setUseSystemPrefs(false);
+      } else {
+        setUseSystemPrefs(true);
+        // Ensure current UI reflects system defaults
+        applySystemDefaults();
+      }
+
       if (savedDark !== null) {
         initializeDarkPalette(savedDark);
         try { localStorage.setItem(DARK_KEY, String(savedDark)); } catch {}
       }
-      const savedHighContrast = await getPreference<boolean>(HIGH_CONTRAST_KEY);
       if (savedHighContrast !== null) {
         initializeHighContrastPalette(savedHighContrast);
         try { localStorage.setItem(HIGH_CONTRAST_KEY, String(savedHighContrast)); } catch {}
@@ -102,11 +154,11 @@ function Example() {
     })();
 
     const setDarkPaletteFromMediaQuery = (mediaQuery: MediaQueryListEvent) => {
-      initializeDarkPalette(mediaQuery.matches);
+      if (useSystemPrefs) initializeDarkPalette(mediaQuery.matches);
     };
 
     const setHighContrastPaletteFromMediaQuery = (mediaQuery: MediaQueryListEvent) => {
-      initializeHighContrastPalette(mediaQuery.matches);
+      if (useSystemPrefs) initializeHighContrastPalette(mediaQuery.matches);
     };
 
     // Listen for changes to the media queries
@@ -117,7 +169,7 @@ function Example() {
       prefersDark.removeEventListener('change', setDarkPaletteFromMediaQuery);
       prefersHighContrast.removeEventListener('change', setHighContrastPaletteFromMediaQuery);
     };
-  }, []);
+  }, [useSystemPrefs]);
 
   return (
     <>
@@ -125,7 +177,12 @@ function Example() {
         <IonListHeader>Appearance</IonListHeader>
         <IonList inset={true}>
           <IonItem>
-            <IonToggle checked={darkPaletteToggle} onIonChange={darkPaletteToggleChange} justify="space-between">
+            <IonToggle checked={useSystemPrefs} onIonChange={systemPrefsToggleChange} justify="space-between">
+              Use System Preferences
+            </IonToggle>
+          </IonItem>
+          <IonItem>
+            <IonToggle checked={darkPaletteToggle} onIonChange={darkPaletteToggleChange} justify="space-between" disabled={useSystemPrefs}>
               Dark Mode
             </IonToggle>
           </IonItem>
@@ -134,6 +191,7 @@ function Example() {
               checked={highContrastPaletteToggle}
               onIonChange={highContrastPaletteToggleChange}
               justify="space-between"
+              disabled={useSystemPrefs}
             >
               High Contrast Mode
             </IonToggle>
