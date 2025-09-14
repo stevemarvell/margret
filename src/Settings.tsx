@@ -16,7 +16,7 @@ import { sunny, sunnyOutline } from 'ionicons/icons';
 import './Settings.css';
 import { getPreference, setPreference, removePreference } from './storage';
 
-function Example() {
+function Settings() {
   const [darkPaletteToggle, setDarkPaletteToggle] = useState(false);
   const [highContrastPaletteToggle, setHighContrastPaletteToggle] = useState(false);
   const [useSystemPrefs, setUseSystemPrefs] = useState(true);
@@ -226,4 +226,4 @@ function Example() {
     </>
   );
 }
-export default Example;
+export default Settings;

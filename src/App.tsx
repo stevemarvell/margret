@@ -52,7 +52,8 @@ import './theme/variables.css';
 
 import ExploreContainer from './components/ExploreContainer';
 import Settings from "./Settings";
-import { menu, menuOutline, settings, settingsOutline } from 'ionicons/icons';
+import {menu, menuOutline, settings, settingsOutline} from 'ionicons/icons';
+import PWABadge from "../PWABadge.tsx";
 
 setupIonicReact();
 
@@ -87,7 +88,7 @@ export default function App() {
               <IonButtons slot="start">
                 <IonMenuToggle menu="left-pane">
                   <IonButton className="menu-button" aria-label="Open menu" aria-controls="left-pane-menu">
-                    <IonIcon ios={menuOutline} md={menu} aria-hidden="true" focusable="false" />
+                    <IonIcon ios={menuOutline} md={menu} aria-hidden="true" focusable="false"/>
                   </IonButton>
                 </IonMenuToggle>
               </IonButtons>
@@ -95,28 +96,30 @@ export default function App() {
               <IonButtons slot="end">
                 <IonMenuToggle menu="settings">
                   <IonButton className="settings-button" aria-label="Open settings" aria-controls="settings-menu">
-                    <IonIcon className="settings-icon" ios={settingsOutline} md={settings} aria-hidden="true" focusable="false" />
+                    <IonIcon className="settings-icon" ios={settingsOutline} md={settings} aria-hidden="true"
+                             focusable="false"/>
                   </IonButton>
                 </IonMenuToggle>
               </IonButtons>
             </IonToolbar>
           </IonHeader>
           <IonContent fullscreen role="main" id="main-content" tabIndex={-1} aria-label="Main content">
-            <ExploreContainer />
+            <PWABadge/>
+            <ExploreContainer/>
           </IonContent>
         </IonPage>
       </IonSplitPane>
 
-        <IonMenu side="end" contentId="main" menuId="settings" id="settings-menu">
-          <IonHeader>
-            <IonToolbar>
-              <IonTitle>Settings</IonTitle>
-            </IonToolbar>
-          </IonHeader>
-          <IonContent>
-            <Settings />
-          </IonContent>
-        </IonMenu>
+      <IonMenu side="end" contentId="main" menuId="settings" id="settings-menu">
+        <IonHeader>
+          <IonToolbar>
+            <IonTitle>Settings</IonTitle>
+          </IonToolbar>
+        </IonHeader>
+        <IonContent>
+          <Settings/>
+        </IonContent>
+      </IonMenu>
     </IonApp>
   );
 }

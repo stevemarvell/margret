@@ -21,10 +21,17 @@ export default defineConfig({
       },
 
       manifest: {
-        name: 'vite-pwa-react-app',
-        short_name: 'vite-pwa-react-app',
-        description: 'V P W A R A',
+        id: '/?source=pwa',
+        name: 'Margret',
+        short_name: 'Margret',
+        description: 'An Ionic React PWA',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        background_color: '#ffffff',
         theme_color: '#ffffff',
+        lang: 'en',
+        dir: 'ltr',
       },
 
       injectManifest: {
@@ -32,7 +39,7 @@ export default defineConfig({
       },
 
       devOptions: {
-        enabled: false,
+        enabled: true,
         navigateFallback: 'index.html',
         suppressWarnings: true,
         type: 'module',

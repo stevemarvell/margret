@@ -78,6 +78,42 @@ npm run test.e2e
 - @cucumber/cucumber tested: `npm run test.bdd`
 - README: this file
 
+## PWABadge (what it does and where to put it)
+
+PWABadge is a tiny React component that wires into vite-plugin-pwa’s service worker runtime via `useRegisterSW`.
+It does three things:
+- Shows a non-intrusive toast when the app is ready for offline use (after the service worker finishes installing).
+- Shows a toast when a new version of the app is available, with a Reload button that calls `updateServiceWorker(true)` to activate the new SW and refresh the page.
+- Periodically (hourly by default) checks the registered service worker URL and calls `registration.update()` to fetch updates proactively.
+
+Where to put it:
+- Render it near the root of your app so the toast can appear on any screen. In this project it’s placed inside `src/App.tsx` within the main `<IonContent>`:
+  
+  ```tsx
+  import PWABadge from "../PWABadge";
+  
+  // ...
+  <IonContent>
+    <PWABadge />
+    {/* rest of your content */}
+  </IonContent>
+  ```
+
+Styling and accessibility:
+- The component uses an ARIA `role="alert"` and readable button labels.
+- Styles live in `PWABadge.css`; it positions the toast at the bottom-right on larger screens while remaining unobtrusive on mobile.
+
+## PWA Manifest
+
+This project uses vite-plugin-pwa to generate and inject the web app manifest (manifest.webmanifest) and icons.
+- During development the plugin is enabled, so you should see a <link rel="manifest"> in the page head and be able to fetch /manifest.webmanifest.
+- On production builds, the manifest and icons are generated automatically from vite.config.ts and public/favicon.svg via @vite-pwa/assets-generator.
+
+If you don’t see a manifest:
+- Ensure you run the dev server after installing deps: npm run dev
+- Check that your browser devtools Network tab shows manifest.webmanifest (it is injected; index.html does not hardcode a link to manifest.json).
+- For SW features, build and preview: npm run build && npm run preview
+
 ## License
 
 MIT
