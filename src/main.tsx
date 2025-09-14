@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import { getPreference } from './storage';
+import './main.css';
 
 const DARK_KEY = 'pref:dark';
 const HIGH_CONTRAST_KEY = 'pref:highContrast';
