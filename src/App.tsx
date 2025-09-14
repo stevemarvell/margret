@@ -87,7 +87,7 @@ export default function App() {
               <IonButtons slot="start">
                 <IonMenuToggle menu="left-pane">
                   <IonButton className="menu-button" aria-label="Open menu" aria-controls="left-pane-menu">
-                    <IonIcon ios={menuOutline} md={menu} aria-hidden="true" />
+                    <IonIcon ios={menuOutline} md={menu} aria-hidden="true" focusable="false" />
                   </IonButton>
                 </IonMenuToggle>
               </IonButtons>
@@ -95,13 +95,13 @@ export default function App() {
               <IonButtons slot="end">
                 <IonMenuToggle menu="settings">
                   <IonButton className="settings-button" aria-label="Open settings" aria-controls="settings-menu">
-                    <IonIcon className="settings-icon" ios={settingsOutline} md={settings} aria-hidden="true" />
+                    <IonIcon className="settings-icon" ios={settingsOutline} md={settings} aria-hidden="true" focusable="false" />
                   </IonButton>
                 </IonMenuToggle>
               </IonButtons>
             </IonToolbar>
           </IonHeader>
-          <IonContent fullscreen>
+          <IonContent fullscreen role="main" id="main-content" tabIndex={-1} aria-label="Main content">
             <ExploreContainer />
           </IonContent>
         </IonPage>

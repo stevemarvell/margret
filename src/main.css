@@ -9,4 +9,30 @@ ion-item {
   outline-offset: 3px;
 }
 
+/* Skip link: visible on focus for keyboard users */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-150%);
+  background: #000;
+  color: #fff;
+  padding: 12px 16px;
+  z-index: 1000;
+  border-radius: 4px;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Reduced motion: respect user preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Make sure icon-only buttons have sufficient hit area already set in Home.css */
