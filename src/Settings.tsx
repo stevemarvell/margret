@@ -17,7 +17,7 @@ import {
   IonToolbar,
 } from '@ionic/react';
 import type { ToggleCustomEvent } from '@ionic/react';
-import { personCircle, personCircleOutline, sunny, sunnyOutline } from 'ionicons/icons';
+import { settings, settingsOutline, sunny, sunnyOutline } from 'ionicons/icons';
 
 import './Settings.css';
 import { getPreference, setPreference } from './storage';
@@ -121,20 +121,6 @@ function Example() {
 
   return (
     <>
-      <IonHeader>
-        <IonToolbar>
-          <IonButtons slot="start">
-            <IonBackButton default-href="#"></IonBackButton>
-          </IonButtons>
-          <IonTitle>Display</IonTitle>
-          <IonButtons slot="end">
-            <IonButton color="dark">
-              <IonIcon slot="icon-only" ios={personCircleOutline} md={personCircle}></IonIcon>
-            </IonButton>
-          </IonButtons>
-        </IonToolbar>
-      </IonHeader>
-
       <IonContent color="light">
         <IonListHeader>Appearance</IonListHeader>
         <IonList inset={true}>

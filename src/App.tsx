@@ -1,5 +1,15 @@
 import React from 'react';
-import { setupIonicReact, IonApp } from '@ionic/react';
+import {
+  setupIonicReact,
+  IonApp,
+  IonMenu,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonContent,
+  IonList,
+  IonItem
+} from '@ionic/react';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -32,14 +42,28 @@ import '@ionic/react/css/palettes/high-contrast-dark.class.css';
 /* Theme variables */
 import './theme/variables.css';
 
-import Example from './Settings';
+import Home from './pages/Home';
+import Settings from "./Settings";
 
 setupIonicReact();
 
 export default function App() {
   return (
     <IonApp>
-      <Example />
+      {/* Right-side settings menu */}
+      <IonMenu side="end" contentId="main" id="settings-menu">
+        <IonHeader>
+          <IonToolbar>
+            <IonTitle>Settings</IonTitle>
+          </IonToolbar>
+        </IonHeader>
+        <IonContent>
+          <Settings/>
+        </IonContent>
+      </IonMenu>
+
+      {/* Main content */}
+      <Home/>
     </IonApp>
   );
 }

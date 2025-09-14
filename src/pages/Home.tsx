@@ -1,13 +1,31 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import {
+  IonContent,
+  IonHeader,
+  IonPage,
+  IonTitle,
+  IonToolbar,
+  IonButtons,
+  IonButton,
+  IonIcon,
+  IonMenuToggle
+} from '@ionic/react';
 import ExploreContainer from '../components/ExploreContainer';
 import './Home.css';
+import { settings, settingsOutline } from 'ionicons/icons';
 
 const Home: React.FC = () => {
   return (
-    <IonPage>
+    <IonPage id="main">
       <IonHeader>
         <IonToolbar>
-          <IonTitle>Blank</IonTitle>
+          <IonTitle>Header</IonTitle>
+          <IonButtons slot="end">
+            <IonButton color="dark">
+              <IonMenuToggle>
+                <IonIcon ios={settingsOutline} md={settings}></IonIcon>
+              </IonMenuToggle>
+            </IonButton>
+          </IonButtons>
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen>
