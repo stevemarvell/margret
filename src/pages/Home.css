@@ -1,0 +1,16 @@
+.settings-button {
+  /* Ensure a large, comfortable tap target */
+  min-width: 48px;
+  min-height: 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+
+  /* Increase internal padding via Ionic CSS vars */
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+.settings-icon {
+  font-size: 28px; /* Larger cog for visibility */
+}
