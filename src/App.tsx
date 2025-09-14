@@ -7,8 +7,16 @@ import {
   IonToolbar,
   IonTitle,
   IonContent,
-  IonList,
-  IonItem
+  IonSplitPane,
+  IonPage,
+  IonCard,
+  IonCardHeader,
+  IonCardTitle,
+  IonCardContent,
+  IonButtons,
+  IonButton,
+  IonIcon,
+  IonMenuToggle
 } from '@ionic/react';
 
 /* Core CSS required for Ionic components to work properly */
@@ -42,28 +50,73 @@ import '@ionic/react/css/palettes/high-contrast-dark.class.css';
 /* Theme variables */
 import './theme/variables.css';
 
-import Home from './pages/Home';
+import ExploreContainer from './components/ExploreContainer';
 import Settings from "./Settings";
+import { menu, menuOutline, settings, settingsOutline } from 'ionicons/icons';
 
 setupIonicReact();
 
 export default function App() {
   return (
     <IonApp>
-      {/* Right-side settings menu */}
-      <IonMenu side="end" contentId="main" menuId="settings" id="settings-menu">
-        <IonHeader>
-          <IonToolbar>
-            <IonTitle>Settings</IonTitle>
-          </IonToolbar>
-        </IonHeader>
-        <IonContent>
-          <Settings/>
-        </IonContent>
-      </IonMenu>
+      {/* Split pane with left card and main ExploreContainer; settings remains untouched on the right */}
+      <IonSplitPane when="lg" contentId="main">
+        {/* Left-side panel with a card saying "hello" */}
+        <IonMenu side="start" contentId="main" menuId="left-pane" id="left-pane-menu">
+          <IonHeader>
+            <IonToolbar>
+              <IonTitle>Left Pane</IonTitle>
+            </IonToolbar>
+          </IonHeader>
+          <IonContent>
+            <IonCard>
+              <IonCardHeader>
+                <IonCardTitle>hello</IonCardTitle>
+              </IonCardHeader>
+              <IonCardContent>
+                This is the left pane.
+              </IonCardContent>
+            </IonCard>
+          </IonContent>
+        </IonMenu>
 
-      {/* Main content */}
-      <Home/>
+        {/* Main content shows ExploreContainer */}
+        <IonPage id="main">
+          <IonHeader>
+            <IonToolbar>
+              <IonButtons slot="start">
+                <IonMenuToggle menu="left-pane">
+                  <IonButton className="menu-button" aria-label="Open menu" aria-controls="left-pane-menu">
+                    <IonIcon ios={menuOutline} md={menu} aria-hidden="true" />
+                  </IonButton>
+                </IonMenuToggle>
+              </IonButtons>
+              <IonTitle>Header</IonTitle>
+              <IonButtons slot="end">
+                <IonMenuToggle menu="settings">
+                  <IonButton className="settings-button" aria-label="Open settings" aria-controls="settings-menu">
+                    <IonIcon className="settings-icon" ios={settingsOutline} md={settings} aria-hidden="true" />
+                  </IonButton>
+                </IonMenuToggle>
+              </IonButtons>
+            </IonToolbar>
+          </IonHeader>
+          <IonContent fullscreen>
+            <ExploreContainer />
+          </IonContent>
+        </IonPage>
+      </IonSplitPane>
+
+        <IonMenu side="end" contentId="main" menuId="settings" id="settings-menu">
+          <IonHeader>
+            <IonToolbar>
+              <IonTitle>Settings</IonTitle>
+            </IonToolbar>
+          </IonHeader>
+          <IonContent>
+            <Settings />
+          </IonContent>
+        </IonMenu>
     </IonApp>
   );
 }
