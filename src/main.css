@@ -2,3 +2,11 @@
 ion-item {
     --transition: none;
 }
+
+/* Ensure visible focus indicators for keyboard users */
+:where(button, [role="button"], a, ion-button, ion-item[button], .settings-button):focus-visible {
+  outline: 3px solid var(--ion-color-primary, #3b82f6);
+  outline-offset: 3px;
+}
+
+/* Make sure icon-only buttons have sufficient hit area already set in Home.css */

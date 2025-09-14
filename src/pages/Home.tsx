@@ -20,9 +20,9 @@ const Home: React.FC = () => {
         <IonToolbar>
           <IonTitle>Header</IonTitle>
           <IonButtons slot="end">
-            <IonMenuToggle>
-              <IonButton color="dark" className="settings-button" aria-label="Open settings">
-                <IonIcon className="settings-icon" ios={settingsOutline} md={settings}></IonIcon>
+            <IonMenuToggle menu="settings">
+              <IonButton className="settings-button" aria-label="Open settings" aria-controls="settings-menu">
+                <IonIcon className="settings-icon" ios={settingsOutline} md={settings} aria-hidden="true" focusable="false"></IonIcon>
               </IonButton>
             </IonMenuToggle>
           </IonButtons>

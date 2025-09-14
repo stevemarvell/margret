@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
-  IonBackButton,
-  IonButton,
-  IonButtons,
-  IonContent,
-  IonHeader,
+IonContent,
   IonIcon,
   IonItem,
   IonLabel,
@@ -12,12 +8,10 @@ import {
   IonListHeader,
   IonRange,
   IonText,
-  IonTitle,
   IonToggle,
-  IonToolbar,
 } from '@ionic/react';
 import type { ToggleCustomEvent } from '@ionic/react';
-import { settings, settingsOutline, sunny, sunnyOutline } from 'ionicons/icons';
+import { sunny, sunnyOutline } from 'ionicons/icons';
 
 import './Settings.css';
 import { getPreference, setPreference, removePreference } from './storage';
@@ -209,8 +203,8 @@ function Example() {
         <IonList inset={true}>
           <IonItem>
             <IonRange value={40}>
-              <IonIcon icon={sunnyOutline} slot="start"></IonIcon>
-              <IonIcon icon={sunny} slot="end"></IonIcon>
+              <IonIcon icon={sunnyOutline} slot="start" aria-hidden="true" focusable="false"></IonIcon>
+              <IonIcon icon={sunny} slot="end" aria-hidden="true" focusable="false"></IonIcon>
             </IonRange>
           </IonItem>
           <IonItem>

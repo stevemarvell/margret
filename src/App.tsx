@@ -51,7 +51,7 @@ export default function App() {
   return (
     <IonApp>
       {/* Right-side settings menu */}
-      <IonMenu side="end" contentId="main" id="settings-menu">
+      <IonMenu side="end" contentId="main" menuId="settings" id="settings-menu">
         <IonHeader>
           <IonToolbar>
             <IonTitle>Settings</IonTitle>
