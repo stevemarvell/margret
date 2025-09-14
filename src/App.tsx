@@ -29,7 +29,6 @@ import '@ionic/react/css/palettes/dark.class.css';
 import '@ionic/react/css/palettes/high-contrast.class.css';
 import '@ionic/react/css/palettes/high-contrast-dark.class.css';
 
-
 /* Theme variables */
 import './theme/variables.css';
 
