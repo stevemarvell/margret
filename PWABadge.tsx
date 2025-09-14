@@ -32,10 +32,12 @@ function PWABadge() {
   const [isOffline, setIsOffline] = useState(
     typeof navigator !== 'undefined' && 'onLine' in navigator ? !navigator.onLine : false,
   )
+  const [showBackOnline, setShowBackOnline] = useState(false)
 
   useEffect(() => {
     function handleOnline() {
       setIsOffline(false)
+      setShowBackOnline(true)
     }
     function handleOffline() {
       setIsOffline(true)
@@ -101,9 +103,26 @@ function PWABadge() {
         color="warning"
         aria-live="polite"
       />
+      <IonToast
+        isOpen={showBackOnline && !isOpen}
+        message={"You're back online."}
+        buttons={[
+          {
+            text: 'Close',
+            role: 'cancel',
+            handler: () => setShowBackOnline(false),
+          },
+        ] as any}
+        duration={3000}
+        onDidDismiss={() => setShowBackOnline(false)}
+        position="bottom"
+        translucent
+        color="success"
+        aria-live="polite"
+      />
     </>
-  )
-}
+   )
+ }
 
 export default PWABadge
 
