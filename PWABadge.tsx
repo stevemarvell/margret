@@ -53,6 +53,7 @@ function PWABadge() {
   function close() {
     setOfflineReady(false)
     setNeedRefresh(false)
+
   }
 
   const isOpen = offlineReady || needRefresh
