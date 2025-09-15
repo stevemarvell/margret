@@ -1,6 +1,6 @@
 # Margret
 
-An Ionic React app scaffolded for mobile-first, responsive UI with accessibility (WCAG 2.0 AA) considerations. Includes unit tests (Vitest + Testing Library) and BDD tests using @cucumber/cucumber.
+A Multi Agent PWA built with Ionic React. Mobile-first, responsive, and WCAG 2.0 AA compliant. Includes unit tests (Vitest + Testing Library) and BDD tests using @cucumber/cucumber.
 
 ## Features
 

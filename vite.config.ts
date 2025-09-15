@@ -24,7 +24,7 @@ export default defineConfig({
         id: '/?source=pwa',
         name: 'Margret',
         short_name: 'Margret',
-        description: 'An Ionic React PWA',
+        description: 'A Multi Agent PWA',
         start_url: '/',
         scope: '/',
         display: 'standalone',
